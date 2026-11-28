@@ -46,6 +46,7 @@ All targets detected within one resolution cell, with no false alarms at `Pfa = 
 pip install -r requirements.txt
 python main.py          # runs the scenario, saves docs/range_doppler.png
 python -m pytest        # unit tests
+doxygen Doxyfile        # API docs -> docs/doxygen/html/index.html
 ```
 
 Define your own scenario in `main.py`:

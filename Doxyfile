@@ -1,0 +1,81 @@
+# Doxyfile for fmcw-radar-sim
+# Only non-default settings are listed; Doxygen fills in the rest.
+# Generate docs with:   doxygen Doxyfile
+# Output:               docs/doxygen/html/index.html
+
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "FMCW Radar Simulator"
+PROJECT_BRIEF          = "Range-Doppler processing with 2D CA-CFAR for 77 GHz automotive radar"
+PROJECT_NUMBER         =
+OUTPUT_DIRECTORY       = docs/doxygen
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = English
+
+#---------------------------------------------------------------------------
+# Python-specific behaviour
+#---------------------------------------------------------------------------
+OPTIMIZE_OUTPUT_JAVA   = YES        # recommended for Python projects
+PYTHON_DOCSTRING       = YES        # treat """docstrings""" as documentation
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+EXTENSION_MAPPING      = py=Python
+
+#---------------------------------------------------------------------------
+# What to extract
+#---------------------------------------------------------------------------
+EXTRACT_ALL            = YES        # document everything, even without docstrings
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+SORT_MEMBER_DOCS       = NO         # keep source order (follows the signal chain)
+
+#---------------------------------------------------------------------------
+# Input
+#---------------------------------------------------------------------------
+INPUT                  = README.md \
+                         src \
+                         main.py \
+                         tests
+FILE_PATTERNS          = *.py *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */__pycache__/* \
+                         */.venv/* \
+                         */.pytest_cache/*
+USE_MDFILE_AS_MAINPAGE = README.md
+IMAGE_PATH             = docs
+
+#---------------------------------------------------------------------------
+# Source browsing
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+#---------------------------------------------------------------------------
+# Warnings
+#---------------------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_NO_PARAMDOC       = NO
+
+#---------------------------------------------------------------------------
+# Output formats
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+USE_MATHJAX            = YES        # renders \f$ ... \f$ formulas in docs
+GENERATE_LATEX         = NO
+
+#---------------------------------------------------------------------------
+# Diagrams (requires Graphviz 'dot' on PATH; set HAVE_DOT = NO otherwise)
+#---------------------------------------------------------------------------
+HAVE_DOT               = NO
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+CLASS_GRAPH            = YES
